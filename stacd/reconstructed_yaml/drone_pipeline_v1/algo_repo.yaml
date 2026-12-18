@@ -1,0 +1,14 @@
+--- !Algorithm_Instance
+type: Drone_Algo
+version: '1'
+assets:
+  code: https://github.com/uavforaliens/treecrown
+date: 2026-06-22 00:00:00
+execution_modes:
+  api:
+    enabled: true
+    priority: 1
+    url: http://corestack-treecrown-api:8000/api/v1/project/drone_api
+  docker:
+    enabled: false
+

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+*.db
+*.db.*
+*.sqlite
+*.sqlite3
+
+stacd/airflow_db/
+stacd/stacd_catalog_data/
+logs/

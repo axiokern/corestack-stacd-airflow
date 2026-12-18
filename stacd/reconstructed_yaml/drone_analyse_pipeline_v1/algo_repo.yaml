@@ -1,0 +1,14 @@
+--- !Algorithm_Instance
+type: Drone_Analyse
+version: '1'
+assets:
+  code: https://github.com/uavforaliens/treecrown
+date: 2026-06-18 00:00:00
+execution_modes:
+  api:
+    enabled: true
+    priority: 1
+    url: http://drone_docker_api_1:8000/api/v1/project/analyze
+  docker:
+    enabled: false
+

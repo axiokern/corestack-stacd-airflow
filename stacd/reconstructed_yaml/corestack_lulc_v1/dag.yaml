@@ -1,0 +1,39 @@
+--- !DAG
+id: corestack_lulc
+name: Core Stack LULC (v1)
+version: '1'
+description: 'Single-algorithm workflow: 10 m Alpha Earth LULC raster for a region,
+  exported to a GEE asset'
+params:
+- region
+- year
+- base_scheme
+alg_type_nodes:
+- CoreStack_LULC
+dataset_type_nodes:
+- CoreStack_LULC_Raster
+
+
+--- !Dataset_Type
+id: CoreStack_LULC_Raster
+name: CoreStack LULC Raster
+description: CoreStack LULC Raster
+format: GEEAsset
+
+
+--- !Algorithm_Type
+id: CoreStack_LULC
+name: CoreStack_LULC
+description: Classify a region at 10 m on Alpha Earth and export the LULC raster as
+  a GEE asset
+params:
+- name: region
+  type: array
+- name: year
+  type: integer
+- name: base_scheme
+  type: string
+input_datasets: []
+outputs:
+- CoreStack_LULC_Raster
+

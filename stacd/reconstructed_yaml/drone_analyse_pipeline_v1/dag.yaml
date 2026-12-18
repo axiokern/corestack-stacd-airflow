@@ -1,0 +1,34 @@
+--- !DAG
+id: drone_analyse_pipeline
+name: drone_analyse_pipeline (v1)
+version: '1'
+description: Drone tree-crown analysis pipeline. Calls the analyse API which runs
+  Detectree2 + DINOv2 + KMeans clustering on uploaded orthomosaic and returns STAC
+  item.
+params:
+- name: project_id
+  description: Drone project UUID
+alg_type_nodes:
+- Drone_Analyse
+dataset_type_nodes:
+- Drone_Analyse_Output
+
+
+--- !Dataset_Type
+id: Drone_Analyse_Output
+name: Drone Analyse Output
+description: Drone Analyse Output
+format: GEEAsset
+
+
+--- !Algorithm_Type
+id: Drone_Analyse
+name: Drone Tree-Crown Analysis
+description: Runs Detectree2 crown detection, DINOv2 feature extraction, and KMeans
+  clustering on drone orthomosaic. Returns STAC item with clustering outputs.
+params:
+- project_id
+input_datasets: []
+outputs:
+- Drone_Analyse_Output
+

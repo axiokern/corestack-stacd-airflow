@@ -1,0 +1,33 @@
+--- !DAG
+id: drone_finalise_pipeline
+name: drone_finalise_pipeline (v1)
+version: '1'
+description: Drone tree-crown finalise pipeline. Calls the finalise API which completes
+  species labelling and exports KMZ/CSV outputs. Returns final STAC item.
+params:
+- name: project_id
+  description: Drone project UUID
+alg_type_nodes:
+- Drone_Finalise
+dataset_type_nodes:
+- Drone_Finalise_Output
+
+
+--- !Dataset_Type
+id: Drone_Finalise_Output
+name: Drone Finalise Output
+description: Drone Finalise Output
+format: GEEAsset
+
+
+--- !Algorithm_Type
+id: Drone_Finalise
+name: Drone Tree-Crown Finalise
+description: Finalises species labelling after human-in-the-loop cluster review. Exports
+  per-crown species GeoJSON, KMZ, and CSV. Returns STAC item.
+params:
+- project_id
+input_datasets: []
+outputs:
+- Drone_Finalise_Output
+

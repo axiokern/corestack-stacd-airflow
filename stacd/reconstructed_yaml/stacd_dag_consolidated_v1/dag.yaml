@@ -1,0 +1,1357 @@
+--- !DAG
+id: stacd_dag_consolidated
+name: STACD Consolidated DAG - Full Pipeline (map_1 + map_2 + map_3 + map_4) (v1)
+version: '1'
+description: '  Single DAG covering all 4 layer maps and all 40 algorithms.'
+params:
+- state
+- district
+- block
+- start_year
+- end_year
+- gee_account_id
+alg_type_nodes:
+- Admin_Boundary
+- NREGA_Clip
+- MWS_Layer
+- Hydrology_Fortnightly
+- Hydrology_Annual
+- LULC_Algorithm
+- LULC_Vectorization
+- Cropping_Intensity
+- Crop_Grids
+- Change_Detection
+- Change_Detection_Vector
+- NDVI_Timeseries
+- Drought
+- Drought_Causality
+- SOGE_Vector
+- Stream_Order
+- Restoration_Opportunity
+- Aquifer_Vector
+- Natural_Depression
+- Dist_to_Drainage
+- Catchment_Area
+- Slope_Percentage
+- LCW_Conflict
+- Agro_Ecological
+- Factory_CSR
+- Green_Credit
+- Mining
+- MWS_Connectivity
+- MWS_Centroid
+- SWB_Layer
+- ZOI
+- Drainage_Lines
+- CLART_Layer
+- Site_Suitability
+- Terrain_Algorithm
+- Terrain_Clusters
+- LULC_Terrain_Slope
+- LULC_Terrain_Plain
+- Tree_Health_CH_Raster
+- Tree_Health_CH_Vector
+- Tree_Health_CCD_Raster
+- Tree_Health_CCD_Vector
+- Tree_Health_OC_Raster
+- Tree_Health_OC_Vector
+dataset_type_nodes:
+- Pan_India_MWS
+- Admin_Boundary_Asset
+- MWS_Boundaries
+- NREGA_Layer
+- Hydrology_Fortnightly_Asset
+- Hydrology_Annual_Asset
+- LULC_Raster
+- LULC_Vector
+- Cropping_Intensity_Asset
+- Crop_Grids_Asset
+- Change_Detection_Asset
+- Change_Detection_Vector_Asset
+- NDVI_Timeseries_Asset
+- Drought_Asset
+- Drought_Causality_Asset
+- SOGE_Vector_Asset
+- Stream_Order_Asset
+- Restoration_Opportunity_Asset
+- Aquifer_Vector_Asset
+- Natural_Depression_Asset
+- Dist_to_Drainage_Asset
+- Catchment_Area_Asset
+- Slope_Percentage_Asset
+- LCW_Conflict_Asset
+- Agro_Ecological_Asset
+- Factory_CSR_Asset
+- Green_Credit_Asset
+- Mining_Asset
+- MWS_Connectivity_Asset
+- MWS_Centroid_Asset
+- SWB_Layer_Asset
+- ZOI_Asset
+- Drainage_Lines_Asset
+- CLART_Layer_Asset
+- Site_Suitability_Asset
+- Terrain_Raster
+- Terrain_Vector
+- LULC_Terrain_Slope_Asset
+- LULC_Terrain_Plain_Asset
+- Tree_Health_CH_Raster_Asset
+- Tree_Health_CH_Vector_Asset
+- Tree_Health_CCD_Raster_Asset
+- Tree_Health_CCD_Vector_Asset
+- Tree_Health_OC_Raster_Asset
+- Tree_Health_OC_Vector_Asset
+
+
+--- !Dataset_Type
+id: Pan_India_MWS
+name: Pan India MWS
+description: Pan India MWS
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Admin_Boundary_Asset
+name: Admin Boundary Asset
+description: Admin Boundary Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: MWS_Boundaries
+name: MWS Boundaries
+description: MWS Boundaries
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: NREGA_Layer
+name: NREGA Layer
+description: NREGA Layer
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Hydrology_Fortnightly_Asset
+name: Hydrology Fortnightly Asset
+description: Hydrology Fortnightly Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Hydrology_Annual_Asset
+name: Hydrology Annual Asset
+description: Hydrology Annual Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: LULC_Raster
+name: LULC Raster
+description: LULC Raster
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: LULC_Vector
+name: LULC Vector
+description: LULC Vector
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Cropping_Intensity_Asset
+name: Cropping Intensity Asset
+description: Cropping Intensity Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Crop_Grids_Asset
+name: Crop Grids Asset
+description: Crop Grids Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Change_Detection_Asset
+name: Change Detection Asset
+description: Change Detection Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Change_Detection_Vector_Asset
+name: Change Detection Vector Asset
+description: Change Detection Vector Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: NDVI_Timeseries_Asset
+name: NDVI Timeseries Asset
+description: NDVI Timeseries Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Drought_Asset
+name: Drought Asset
+description: Drought Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Drought_Causality_Asset
+name: Drought Causality Asset
+description: Drought Causality Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: SOGE_Vector_Asset
+name: SOGE Vector Asset
+description: SOGE Vector Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Stream_Order_Asset
+name: Stream Order Asset
+description: Stream Order Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Restoration_Opportunity_Asset
+name: Restoration Opportunity Asset
+description: Restoration Opportunity Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Aquifer_Vector_Asset
+name: Aquifer Vector Asset
+description: Aquifer Vector Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Natural_Depression_Asset
+name: Natural Depression Asset
+description: Natural Depression Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Dist_to_Drainage_Asset
+name: Dist to Drainage Asset
+description: Dist to Drainage Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Catchment_Area_Asset
+name: Catchment Area Asset
+description: Catchment Area Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Slope_Percentage_Asset
+name: Slope Percentage Asset
+description: Slope Percentage Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: LCW_Conflict_Asset
+name: LCW Conflict Asset
+description: LCW Conflict Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Agro_Ecological_Asset
+name: Agro Ecological Asset
+description: Agro Ecological Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Factory_CSR_Asset
+name: Factory CSR Asset
+description: Factory CSR Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Green_Credit_Asset
+name: Green Credit Asset
+description: Green Credit Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Mining_Asset
+name: Mining Asset
+description: Mining Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: MWS_Connectivity_Asset
+name: MWS Connectivity Asset
+description: MWS Connectivity Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: MWS_Centroid_Asset
+name: MWS Centroid Asset
+description: MWS Centroid Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: SWB_Layer_Asset
+name: SWB Layer Asset
+description: SWB Layer Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: ZOI_Asset
+name: ZOI Asset
+description: ZOI Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Drainage_Lines_Asset
+name: Drainage Lines Asset
+description: Drainage Lines Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: CLART_Layer_Asset
+name: CLART Layer Asset
+description: CLART Layer Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Site_Suitability_Asset
+name: Site Suitability Asset
+description: Site Suitability Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Terrain_Raster
+name: Terrain Raster
+description: Terrain Raster
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Terrain_Vector
+name: Terrain Vector
+description: Terrain Vector
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: LULC_Terrain_Slope_Asset
+name: LULC Terrain Slope Asset
+description: LULC Terrain Slope Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: LULC_Terrain_Plain_Asset
+name: LULC Terrain Plain Asset
+description: LULC Terrain Plain Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Tree_Health_CH_Raster_Asset
+name: Tree Health CH Raster Asset
+description: Tree Health CH Raster Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Tree_Health_CH_Vector_Asset
+name: Tree Health CH Vector Asset
+description: Tree Health CH Vector Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Tree_Health_CCD_Raster_Asset
+name: Tree Health CCD Raster Asset
+description: Tree Health CCD Raster Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Tree_Health_CCD_Vector_Asset
+name: Tree Health CCD Vector Asset
+description: Tree Health CCD Vector Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Tree_Health_OC_Raster_Asset
+name: Tree Health OC Raster Asset
+description: Tree Health OC Raster Asset
+format: GEEAsset
+
+
+--- !Dataset_Type
+id: Tree_Health_OC_Vector_Asset
+name: Tree Health OC Vector Asset
+description: Tree Health OC Vector Asset
+format: GEEAsset
+
+
+--- !Algorithm_Type
+id: Admin_Boundary
+name: Admin_Boundary
+description: Root node. Clips tehsil boundary, pushes to GeoServer panchayat_boundaries
+  workspace.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Pan_India_MWS
+outputs:
+- Admin_Boundary_Asset
+
+
+--- !Algorithm_Type
+id: NREGA_Clip
+name: NREGA_Clip
+description: Clips NREGA shapefile. Blocked pending soitehsil.geojson + AWS creds
+  from Aman/Ankit.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Admin_Boundary_Asset
+outputs:
+- NREGA_Layer
+
+
+--- !Algorithm_Type
+id: MWS_Layer
+name: MWS_Layer
+description: Filters pan-India MWS V2 to tehsil, creates filtered_mws_uid GEE asset.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Pan_India_MWS
+- Admin_Boundary_Asset
+outputs:
+- MWS_Boundaries
+
+
+--- !Algorithm_Type
+id: Hydrology_Fortnightly
+name: Hydrology_Fortnightly
+description: Fortnightly hydrology raster. start_year always 2017 per Ankit sir.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+  default: 2017
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Hydrology_Fortnightly_Asset
+
+
+--- !Algorithm_Type
+id: Hydrology_Annual
+name: Hydrology_Annual
+description: Annual hydrology raster. start_year always 2017 per Ankit sir.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+  default: 2017
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Hydrology_Annual_Asset
+
+
+--- !Algorithm_Type
+id: LULC_Algorithm
+name: LULC_Algorithm
+description: Yearly LULC rasters (start_year to end_year). Critical prerequisite for
+  7+ downstream algos.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- LULC_Raster
+
+
+--- !Algorithm_Type
+id: LULC_Vectorization
+name: LULC_Vectorization
+description: Vectorizes LULC raster into per-MWS area statistics.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- LULC_Raster
+outputs:
+- LULC_Vector
+
+
+--- !Algorithm_Type
+id: Cropping_Intensity
+name: Cropping_Intensity
+description: Derives cropping intensity from LULC. Required by ZOI.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- ZOI_Asset
+outputs:
+- Cropping_Intensity_Asset
+
+
+--- !Algorithm_Type
+id: Crop_Grids
+name: Crop_Grids
+description: Generates crop grid GEE export.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- LULC_Raster
+outputs:
+- Crop_Grids_Asset
+
+
+--- !Algorithm_Type
+id: Change_Detection
+name: Change_Detection
+description: 5 change types. Needs 6 LULC years minimum (start_year=2017 end_year>=2022).
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- LULC_Raster
+outputs:
+- Change_Detection_Asset
+
+
+--- !Algorithm_Type
+id: Change_Detection_Vector
+name: Change_Detection_Vector
+description: Vectorizes change detection. GeoServer workspace changedetection.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Change_Detection_Asset
+outputs:
+- Change_Detection_Vector_Asset
+
+
+--- !Algorithm_Type
+id: NDVI_Timeseries
+name: NDVI_Timeseries
+description: NDVI timeseries for the block.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- LULC_Raster
+outputs:
+- NDVI_Timeseries_Asset
+
+
+--- !Algorithm_Type
+id: Drought
+name: Drought
+description: Drought raster. Returns final merged asset_id.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- LULC_Raster
+outputs:
+- Drought_Asset
+
+
+--- !Algorithm_Type
+id: Drought_Causality
+name: Drought_Causality
+description: Drought causality. Returns geofilename + hostingplatform GeoServer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Drought_Asset
+outputs:
+- Drought_Causality_Asset
+
+
+--- !Algorithm_Type
+id: SOGE_Vector
+name: SOGE_Vector
+description: SOGE vector layer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- SOGE_Vector_Asset
+
+
+--- !Algorithm_Type
+id: Stream_Order
+name: Stream_Order
+description: Stream order vector. Returns vectorassetid. Required by SWBLayer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Stream_Order_Asset
+
+
+--- !Algorithm_Type
+id: Restoration_Opportunity
+name: Restoration_Opportunity
+description: Restoration opportunity layer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Restoration_Opportunity_Asset
+
+
+--- !Algorithm_Type
+id: Aquifer_Vector
+name: Aquifer_Vector
+description: Aquifer vector layer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Aquifer_Vector_Asset
+
+
+--- !Algorithm_Type
+id: Natural_Depression
+name: Natural_Depression
+description: Natural depression layer. GeoServer workspace naturaldepression.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Natural_Depression_Asset
+
+
+--- !Algorithm_Type
+id: Dist_to_Drainage
+name: Dist_to_Drainage
+description: Distance to nearest drainage line. GeoServer workspace distancenearestupstreamDL.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Dist_to_Drainage_Asset
+
+
+--- !Algorithm_Type
+id: Catchment_Area
+name: Catchment_Area
+description: Catchment area singleflow. GeoServer workspace catchmentareasingleflow.
+  Required by SWBLayer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Catchment_Area_Asset
+
+
+--- !Algorithm_Type
+id: Slope_Percentage
+name: Slope_Percentage
+description: Slope percentage. GeoServer workspace slopepercentage. Pre-create workspace
+  before trigger.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Slope_Percentage_Asset
+
+
+--- !Algorithm_Type
+id: LCW_Conflict
+name: LCW_Conflict
+description: Land-crop-water conflict data.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- LCW_Conflict_Asset
+
+
+--- !Algorithm_Type
+id: Agro_Ecological
+name: Agro_Ecological
+description: Agro-ecological zone data.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Agro_Ecological_Asset
+
+
+--- !Algorithm_Type
+id: Factory_CSR
+name: Factory_CSR
+description: Factory/CSR zone data.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Factory_CSR_Asset
+
+
+--- !Algorithm_Type
+id: Green_Credit
+name: Green_Credit
+description: Green credit zone data.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Green_Credit_Asset
+
+
+--- !Algorithm_Type
+id: Mining
+name: Mining
+description: Mining zone data.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Mining_Asset
+
+
+--- !Algorithm_Type
+id: MWS_Connectivity
+name: MWS_Connectivity
+description: MWS connectivity data. GeoServer workspace mwsconnectivity.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- MWS_Connectivity_Asset
+
+
+--- !Algorithm_Type
+id: MWS_Centroid
+name: MWS_Centroid
+description: MWS centroid point layer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- MWS_Centroid_Asset
+
+
+--- !Algorithm_Type
+id: SWB_Layer
+name: SWB_Layer
+description: Surface water body layer. Depends on CatchmentArea + StreamOrder + DrainageLines.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Catchment_Area_Asset
+- Stream_Order_Asset
+- Drainage_Lines_Asset
+- LULC_Raster
+outputs:
+- SWB_Layer_Asset
+
+
+--- !Algorithm_Type
+id: ZOI
+name: ZOI
+description: Zone of Influence. Also generates CroppingIntensity internally. If ZOI
+  CI fails, ensure LULC_Algorithm has run first.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- SWB_Layer_Asset
+outputs:
+- ZOI_Asset
+
+
+--- !Algorithm_Type
+id: Drainage_Lines
+name: Drainage_Lines
+description: Drainage lines. Output also feeds SWBLayer. Parent of CLARTLayer.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Drainage_Lines_Asset
+
+
+--- !Algorithm_Type
+id: CLART_Layer
+name: CLART_Layer
+description: "CLART layer. BLOCKER \u2014 lithology asset path must be hardcoded to\
+  \ projects/ee-corestackdev/... not GEEASSETPATH."
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Drainage_Lines_Asset
+outputs:
+- CLART_Layer_Asset
+
+
+--- !Algorithm_Type
+id: Site_Suitability
+name: Site_Suitability
+description: Plantation site suitability. Depends on LULC raster.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- LULC_Raster
+- MWS_Boundaries
+outputs:
+- Site_Suitability_Asset
+
+
+--- !Algorithm_Type
+id: Terrain_Algorithm
+name: Terrain_Algorithm
+description: FABDEM terrain raster clipped to MWS. Parent of TerrainClusters, LULCTerrainSlope,
+  LULCTerrainPlain.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+outputs:
+- Terrain_Raster
+
+
+--- !Algorithm_Type
+id: Terrain_Clusters
+name: Terrain_Clusters
+description: Terrain cluster vector per MWS.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Terrain_Raster
+outputs:
+- Terrain_Vector
+
+
+--- !Algorithm_Type
+id: LULC_Terrain_Slope
+name: LULC_Terrain_Slope
+description: LULC proportions on slope terrain clusters. Depends on Terrain_Raster
+  + LULC_Raster.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Terrain_Raster
+- LULC_Raster
+outputs:
+- LULC_Terrain_Slope_Asset
+
+
+--- !Algorithm_Type
+id: LULC_Terrain_Plain
+name: LULC_Terrain_Plain
+description: LULC proportions on plain terrain clusters. Depends on Terrain_Raster
+  + LULC_Raster.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Terrain_Raster
+- LULC_Raster
+outputs:
+- LULC_Terrain_Plain_Asset
+
+
+--- !Algorithm_Type
+id: Tree_Health_CH_Raster
+name: Tree_Health_CH_Raster
+description: Canopy height raster. GeoServer workspace canopyheight.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+- Change_Detection_Asset
+outputs:
+- Tree_Health_CH_Raster_Asset
+
+
+--- !Algorithm_Type
+id: Tree_Health_CH_Vector
+name: Tree_Health_CH_Vector
+description: Vectorizes canopy height raster.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Tree_Health_CH_Raster_Asset
+outputs:
+- Tree_Health_CH_Vector_Asset
+
+
+--- !Algorithm_Type
+id: Tree_Health_CCD_Raster
+name: Tree_Health_CCD_Raster
+description: CCD raster. GeoServer workspace ccd.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+- Change_Detection_Asset
+outputs:
+- Tree_Health_CCD_Raster_Asset
+
+
+--- !Algorithm_Type
+id: Tree_Health_CCD_Vector
+name: Tree_Health_CCD_Vector
+description: Vectorizes CCD raster.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Tree_Health_CCD_Raster_Asset
+outputs:
+- Tree_Health_CCD_Vector_Asset
+
+
+--- !Algorithm_Type
+id: Tree_Health_OC_Raster
+name: Tree_Health_OC_Raster
+description: Overall change raster. GeoServer workspace treeoverallch.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- MWS_Boundaries
+- Change_Detection_Asset
+outputs:
+- Tree_Health_OC_Raster_Asset
+
+
+--- !Algorithm_Type
+id: Tree_Health_OC_Vector
+name: Tree_Health_OC_Vector
+description: Vectorizes overall change raster.
+params:
+- name: state
+  type: string
+- name: district
+  type: string
+- name: block
+  type: string
+- name: start_year
+  type: integer
+- name: end_year
+  type: integer
+- name: gee_account_id
+  type: integer
+input_datasets:
+- Tree_Health_OC_Raster_Asset
+outputs:
+- Tree_Health_OC_Vector_Asset
+
